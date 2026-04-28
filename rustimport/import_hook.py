@@ -20,25 +20,7 @@ class Finder(importlib.abc.MetaPathFinder):
         self, fullname: str, path: Optional[Sequence], target: Optional[types.ModuleType] = ...
     ) -> Optional[ModuleSpec]:
         # Prevent re-entry by the underlying importer
-        if self.__running:
-            return
-
-        try:
-            self.__running = True
-
-            importable = find_module_importable(fullname, opt_in=True)
-
-            if importable is not None:
-                return ModuleSpec(
-                    name=fullname,
-                    loader=Loader(importable),
-                )
-        except ImportError as e:
-            # ImportError should be quashed because that simply means rustimport
-            # didn't find anything, and probably shouldn't have found anything!
-            _logger.debug(e.msg)
-        finally:
-            self.__running = False
+        pass
 
 
 class Loader(importlib.abc.Loader):
@@ -46,9 +28,7 @@ class Loader(importlib.abc.Loader):
         self.__importable = importable
 
     def create_module(self, spec: ModuleSpec) -> Optional[types.ModuleType]:
-        if should_rebuild(self.__importable):
-            self.__importable.build(release=settings.compile_release_binaries)
-        return self.__importable.load()
+        pass
 
     def exec_module(self, module: types.ModuleType) -> None:
         pass

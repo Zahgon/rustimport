@@ -26,19 +26,19 @@ class Importable(abc.ABC):
 
     @property
     def extension_path(self) -> str:
-        return os.path.join(os.path.dirname(self.path), self.name) + get_extension_suffix()
+        pass
 
     @property
     def build_tempdir(self) -> str:
-        return os.path.join(settings.cache_dir, f'{self.fullname}-{hashlib.md5(self.path.encode()).hexdigest()}')
+        pass
 
     @property
     def name(self) -> str:
-        return self.fullname.split('.')[-1]
+        pass
 
     @property
     def dependencies(self) -> List[str]:
-        return [self.path]
+        pass
 
     @classmethod
     @abc.abstractmethod
@@ -79,16 +79,11 @@ class SingleFileImportable(Importable):
 
     @property
     def dependencies(self):
-        directory = os.path.dirname(self.path)
-        p = Preprocessor(self.path, lib_name=self.name).process()
-        return [
-            self.path,
-            *[os.path.join(directory, d) for d in p.dependency_file_patterns]
-        ]
+        pass
 
     @property
     def __crate_name(self):
-        return os.path.splitext(os.path.basename(self.path))[0]
+        pass
 
     @classmethod
     def try_create(cls, path: str, fullname: Optional[str] = None, opt_in: bool = True) -> Optional['SingleFileImportable']:
@@ -152,24 +147,16 @@ class CrateImportable(Importable):
 
     @property
     def __crate_path(self) -> str:
-        return os.path.dirname(self.__manifest_path)
+        pass
 
     @property
     def __manifest_path(self) -> str:
-        return self.path if self.path.lower().endswith("/cargo.toml") else os.path.join(self.path, 'Cargo.toml')
+        pass
 
     @cached_property
     def __workspace_path(self) -> Optional[str]:
         """Returns the path of the cargo workspace this crate belongs to, if there is any."""
-        root_dir = os.path.realpath(".").split(os.path.sep)[0] + os.path.sep
-        p = self.__crate_path
-        while os.path.dirname(p) != root_dir:  # loop through all parent directories...
-            p = os.path.dirname(p)
-
-            if os.path.isfile(os.path.join(p, "Cargo.toml")):  # ... and check for a "Cargo.toml" file in each of them.
-                return p
-
-        return None
+        pass
 
     @property
     def build_tempdir(self) -> str:
@@ -178,34 +165,11 @@ class CrateImportable(Importable):
         # allows reusing the cache of multiple crates within one workspace.
         # If the crate is not within a workspace, we fall back to the default behaviour.
 
-        if not self.__workspace_path:
-            return super().build_tempdir
-
-        return os.path.join(
-            settings.cache_dir,
-            '{name}-{hash}'.format(
-                name=os.path.basename(self.__workspace_path),
-                hash=hashlib.md5(self.__workspace_path.encode()).hexdigest(),
-            )
-        )
+        pass
 
     @cached_property
     def dependencies(self) -> List[str]:
-        root_path = self.__workspace_path or self.__crate_path
-        src_path = os.path.join(self.__crate_path, 'src')
-
-        p = Preprocessor(
-            os.path.join(src_path, 'lib.rs'),
-            lib_name=self.name,
-            cargo_manifest_path=self.__manifest_path,
-            workspace_path=self.__workspace_path,
-        ).process()
-
-        return [
-            os.path.join(root_path, '**/*.rs'),
-            os.path.join(root_path, '**/Cargo.*'),
-            *[os.path.join(src_path, d) for d in p.dependency_file_patterns],
-        ]
+        pass
 
     @classmethod
     def try_create(cls, path: str, fullname: Optional[str] = None, opt_in: bool = True) -> Optional['Importable']:
@@ -284,8 +248,7 @@ class CrateImportable(Importable):
         copied_files = set()
 
         def copy_function(src, dst):
-            shutil.copy2(src, dst)
-            copied_files.add(dst)
+            pass
 
         shutil.copytree(src_path, output_path, ignore=ignore, copy_function=copy_function, dirs_exist_ok=True)
 
@@ -335,8 +298,7 @@ def _check_first_line_contains_rustimport(filepath: str) -> bool:
 
 
 def get_extension_suffix():
-    sysvar = sysconfig.get_config_var  # just an abbreviation for below
-    return sysvar("EXT_SUFFIX") or sysvar("SO") or '.so'
+    pass
 
 
 def should_rebuild(imp: Importable, force_rebuild: bool = False, force_release: bool = False):

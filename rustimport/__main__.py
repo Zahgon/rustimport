@@ -168,12 +168,7 @@ class CLILoggingFormatter(logging.Formatter):
     COLORLESS_FORMAT = format_tag + format_message
 
     def format(self, record):
-        if self.supports_color():
-            log_fmt = self.FORMATS.get(record.levelno)
-        else:
-            log_fmt = self.COLORLESS_FORMAT
-        formatter = logging.Formatter(log_fmt)
-        return formatter.format(record)
+        pass
 
     @staticmethod
     def supports_color():
@@ -181,13 +176,7 @@ class CLILoggingFormatter(logging.Formatter):
         Returns True if the running system's terminal supports color, and False
         otherwise.
         """
-        # Taken from django: https://stackoverflow.com/questions/7445658/how-to-detect-if-the-console-does-support-ansi-escape-codes-in-python/22254892#22254892
-        plat = sys.platform
-        supported_platform = plat != 'Pocket PC' and (plat != 'win32' or
-                                                      'ANSICON' in os.environ)
-        # isatty is not always implemented, #6223.
-        is_a_tty = hasattr(sys.stdout, 'isatty') and sys.stdout.isatty()
-        return supported_platform and is_a_tty
+        pass
 
 
 if __name__ == "__main__":

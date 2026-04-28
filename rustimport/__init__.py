@@ -53,22 +53,7 @@ def imp(fullname, opt_in: bool = False, force_rebuild: bool = settings.force_reb
 
     @return: The compiled and loaded Python extension module.
     """
-    from rustimport.load import dlopen_flags
-
-    if settings.release_mode:
-        import importlib
-        with dlopen_flags():
-            return importlib.import_module(fullname)
-
-    from rustimport.find import find_module_importable
-    from rustimport.importable import should_rebuild
-
-    importable = find_module_importable(fullname, opt_in)
-
-    if should_rebuild(importable, force_rebuild=force_rebuild):
-        importable.build(release=settings.compile_release_binaries)
-
-    return importable.load()
+    pass
 
 
 def imp_from_path(path, fullname=None, opt_in: bool = False, force_rebuild: bool = settings.force_rebuild) -> ModuleType:
@@ -84,21 +69,7 @@ def imp_from_path(path, fullname=None, opt_in: bool = False, force_rebuild: bool
 
     @return: The compiled and loaded Python extension module.
     """
-    from rustimport.load import dlopen_flags
-
-    if settings.release_mode:
-        import importlib
-        with dlopen_flags():
-            return importlib.import_module(fullname)
-
-    from rustimport.importable import all_importables
-    from rustimport.importable import should_rebuild
-
-    for importable in all_importables:
-        if i := importable.try_create(path, fullname=fullname, opt_in=opt_in):
-            if should_rebuild(i, force_rebuild=force_rebuild):
-                i.build(release=settings.compile_release_binaries)
-            return i.load()
+    pass
 
 
 def build(fullname, opt_in: bool = False, force_rebuild: bool = settings.force_rebuild,
@@ -210,15 +181,7 @@ def build_all(root_directory, opt_in: bool = True, force_rebuild: bool = setting
 
 def load_ipython_extension(ipython):
     """IPython magic entry point."""
-    rustc_is_installed = which("rustc") is not None
-    if not rustc_is_installed:
-        msg = "rustc must be installed to ust rustimport"
-        raise OSError(msg)
-
-    # Delay import RustImportIPython so that IPython is a soft dependency
-    from rustimport.ipython_magic import RustImportIPython
-
-    ipython.register_magics(RustImportIPython)
+    pass
 
 
 __all__ = [

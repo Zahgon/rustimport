@@ -121,21 +121,4 @@ class Cargo:
 
 
 def require(executable_name: str):
-    path = shutil.which(executable_name)
-
-    if path:
-        return path
-    else:
-        sys.stderr.write(
-            "Could not find the rust toolchain installation. Make sure it is installed and "
-            "the `PATH` environment variable is set correctly.\n\n"
-        )
-        if os.name != 'nt':
-            sys.stderr.write("You can install the toolchain like this:\n$ curl https://sh.rustup.rs | sh\n\n")
-        else:
-            sys.stderr.write(
-                "To install the toolchain, visit https://forge.rust-lang.org/infra/other-installation-methods.html"
-                "#other-ways-to-install-rustup\n\n"
-            )
-
-        raise FileNotFoundError(f'Could not find {executable_name} binary.')
+    pass
